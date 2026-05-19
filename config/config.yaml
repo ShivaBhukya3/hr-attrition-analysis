@@ -1,0 +1,229 @@
+# HR Analytics — Employee Attrition Analysis
+# Configuration File
+# Company: TechCorp Solutions Pvt. Ltd.
+
+company:
+  name: "TechCorp Solutions Pvt. Ltd."
+  industry: "Technology"
+  headquarters: "Bengaluru, India"
+  industry_benchmark_attrition: 0.15
+
+report:
+  title: "HR Analytics — Employee Attrition Analysis & Workforce Intelligence Dashboard"
+  subtitle: "Data-Driven Workforce Insights for Strategic HR Decision Making"
+  author: "People Analytics Team"
+  version: "1.0.0"
+
+paths:
+  raw_data: "data/raw/hr_attrition_data.csv"
+  cleaned_data: "data/processed/cleaned_data.csv"
+  featured_data: "data/processed/featured_data.csv"
+  model_output: "models/attrition_model.pkl"
+  visuals_dir: "visuals/"
+  reports_dir: "reports/"
+  html_report: "reports/hr_attrition_report.html"
+  logs_dir: "logs/"
+
+data:
+  target_column: "Attrition"
+  target_binary_column: "AttritionFlag"
+  employee_id_column: "EmployeeID"
+  n_rows: 1470
+  attrition_rate: 0.16
+  random_seed: 42
+
+  static_columns:
+    - "EmployeeCount"
+    - "Over18"
+    - "StandardHours"
+
+  columns_to_drop:
+    - "EmployeeCount"
+    - "Over18"
+    - "StandardHours"
+    - "EmployeeID"
+
+  numeric_columns:
+    - "Age"
+    - "DailyRate"
+    - "DistanceFromHome"
+    - "Education"
+    - "EnvironmentSatisfaction"
+    - "HourlyRate"
+    - "JobInvolvement"
+    - "JobLevel"
+    - "JobSatisfaction"
+    - "MonthlyIncome"
+    - "MonthlyRate"
+    - "NumCompaniesWorked"
+    - "PercentSalaryHike"
+    - "PerformanceRating"
+    - "RelationshipSatisfaction"
+    - "StockOptionLevel"
+    - "TotalWorkingYears"
+    - "TrainingTimesLastYear"
+    - "WorkLifeBalance"
+    - "YearsAtCompany"
+    - "YearsInCurrentRole"
+    - "YearsSinceLastPromotion"
+    - "YearsWithCurrManager"
+
+  categorical_columns:
+    - "BusinessTravel"
+    - "Department"
+    - "EducationField"
+    - "Gender"
+    - "JobRole"
+    - "MaritalStatus"
+    - "OverTime"
+
+  satisfaction_columns:
+    - "JobSatisfaction"
+    - "EnvironmentSatisfaction"
+    - "RelationshipSatisfaction"
+    - "WorkLifeBalance"
+
+  rating_columns:
+    - "JobSatisfaction"
+    - "EnvironmentSatisfaction"
+    - "RelationshipSatisfaction"
+    - "WorkLifeBalance"
+    - "JobInvolvement"
+    - "PerformanceRating"
+
+  required_columns:
+    - "EmployeeID"
+    - "Age"
+    - "Gender"
+    - "MaritalStatus"
+    - "Education"
+    - "EducationField"
+    - "Department"
+    - "JobRole"
+    - "JobLevel"
+    - "JobSatisfaction"
+    - "MonthlyIncome"
+    - "OverTime"
+    - "WorkLifeBalance"
+    - "Attrition"
+
+feature_engineering:
+  satisfaction_weights:
+    JobSatisfaction: 0.40
+    EnvironmentSatisfaction: 0.30
+    RelationshipSatisfaction: 0.30
+
+  risk_score_weights:
+    overtime_yes: 20
+    job_sat_1: 15
+    wlb_1: 15
+    years_no_promo_gt_5: 10
+    distance_gt_20: 10
+    num_companies_gt_5: 10
+    age_lt_30: 10
+    travel_frequently: 10
+
+  tenure_bands:
+    New: [0, 2]
+    Early Career: [3, 5]
+    Mid Career: [6, 10]
+    Senior: [11, 20]
+    Veteran: [21, 100]
+
+  income_bands:
+    - "Entry Level"
+    - "Junior"
+    - "Mid Level"
+    - "Senior"
+    - "Executive"
+
+model:
+  test_size: 0.20
+  random_state: 42
+  cv_folds: 5
+  scoring_metric: "f1"
+  smote_random_state: 42
+
+  logistic_regression:
+    max_iter: 1000
+    random_state: 42
+    C: 1.0
+
+  random_forest:
+    n_estimators: 200
+    max_depth: 10
+    random_state: 42
+    n_jobs: -1
+
+  xgboost:
+    n_estimators: 200
+    max_depth: 6
+    learning_rate: 0.1
+    random_state: 42
+    use_label_encoder: false
+    eval_metric: "logloss"
+
+  decision_tree:
+    max_depth: 8
+    random_state: 42
+    min_samples_split: 20
+
+dashboard:
+  theme:
+    background: "#0a0a1a"
+    card_background: "#1a1a2e"
+    primary_accent: "#6c63ff"
+    success_color: "#00e676"
+    warning_color: "#ff6b35"
+    danger_color: "#ef5350"
+    text_color: "#ffffff"
+    secondary_text: "#b0b0c0"
+    plotly_template: "plotly_dark"
+
+  page_title: "HR Analytics Dashboard — TechCorp Solutions"
+  page_icon: "👥"
+
+  kpi_benchmarks:
+    industry_attrition_rate: 0.15
+    target_job_satisfaction: 3.5
+    target_tenure_years: 5.0
+
+attrition_cost:
+  replacement_cost_factor: 0.50
+  productivity_loss_months: 3
+  recruitment_cost_per_hire: 50000
+
+departments:
+  - "Sales"
+  - "Research & Development"
+  - "Human Resources"
+
+job_roles:
+  - "Sales Executive"
+  - "Research Scientist"
+  - "Laboratory Technician"
+  - "Manufacturing Director"
+  - "Healthcare Representative"
+  - "Manager"
+  - "Sales Representative"
+  - "Research Director"
+  - "Human Resources"
+
+education_fields:
+  - "Life Sciences"
+  - "Medical"
+  - "Marketing"
+  - "Technical Degree"
+  - "Human Resources"
+  - "Other"
+
+business_travel_order:
+  - "Non-Travel"
+  - "Travel_Rarely"
+  - "Travel_Frequently"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s — %(name)s — %(levelname)s — %(message)s"
+  datefmt: "%Y-%m-%d %H:%M:%S"
+  log_file: "logs/hr_analytics.log"
